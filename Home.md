@@ -2,4 +2,4 @@
 
 ## Routes
 
-[POST /certificates](routes/post-certificates)
+[POST /certificates](routes-post-certificates)
