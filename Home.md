@@ -2,5 +2,5 @@
 
 ## Interoperability documentation
 
-[POST /certificates](routes-post-certificates)
-[Using curl and OpenSSH client to connect](manual-openssh-client)
+* [POST /certificates](routes-post-certificates)
+* [Using curl and OpenSSH client to connect](manual-openssh-client)
