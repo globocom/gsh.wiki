@@ -1,5 +1,9 @@
 # Welcome to the gsh wiki!
 
+## API Draft
+
+* [Possible API Draft](possible-api-draft)
+
 ## Interoperability documentation
 
 * [POST /certificates](routes-post-certificates)
