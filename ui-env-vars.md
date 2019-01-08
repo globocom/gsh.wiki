@@ -6,6 +6,8 @@
 * **GSH_AUTH_CREDENTIALS_SECRET**: OpenID Client Secret
 * **GSH_SESSION_STORE**: Mechanism used to save the session data and state used in the OpenID Connect flow (only supports COOKIE)
 * **GSH_SESSION_STORE_SECRET**: Secret to secure store data on session store
+* **GSH_AUTH_USERNAME_CLAIM**: Claim used to send has username to GSH API
+* **GSH_API_ENDPOINT**: Complete gsh endpoint for certificate route (http://api.example.com/certificates)
 
 ```
 export PORT=8888
@@ -15,4 +17,6 @@ export GSH_AUTH_RESOURCE="gsh"
 export GSH_AUTH_CREDENTIALS_SECRET="changeme"
 export GSH_SESSION_STORE=COOKIE
 export GSH_SESSION_STORE_SECRET="changeme"
+export GSH_AUTH_USERNAME_CLAIM="preferred_username"
+export GSH_API_ENDPOINT=http://api.example.com/certificates
 ```
