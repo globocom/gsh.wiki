@@ -1,0 +1,18 @@
+# UI Environment Variables
+
+* **PORT**: Application port
+* **GSH_AUTH_TYPE**: Type of authentication (only supports OPENID)
+* **GSH_AUTH_RESOURCE**: OpenID Client ID
+* **GSH_AUTH_CREDENTIALS_SECRET**: OpenID Client Secret
+* **GSH_SESSION_STORE**: Mechanism used to save the session data and state used in the OpenID Connect flow (only supports COOKIE)
+* **GSH_SESSION_STORE_SECRET**: Secret to secure store data on session store
+
+```
+export PORT=8888
+export GSH_AUTH_TYPE=OPENID
+export GSH_AUTH_REALM_URL="https://openid.exemple.com/auth/realms/example"
+export GSH_AUTH_RESOURCE="gsh"
+export GSH_AUTH_CREDENTIALS_SECRET="changeme"
+export GSH_SESSION_STORE=COOKIE
+export GSH_SESSION_STORE_SECRET="changeme"
+```
