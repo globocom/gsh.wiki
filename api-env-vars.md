@@ -1,6 +1,6 @@
 # API Environment variables
 
-* **PORT**: 
+* **PORT**: Application port
 * **GSH_CHANNEL_SIZE**: Size of created channels for async delivery of events
 * **GSH_WORKERS_AUDIT**: Number of workers processing audit events (workers pulling an event from the queue/channel and saving on the database)
 * **GSH_WORKERS_LOG**: Number of workers processing log events (workers pulling an event from the queue/channel and saving on the database)
