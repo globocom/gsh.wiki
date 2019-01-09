@@ -1,11 +1,9 @@
 # Welcome to the gsh wiki!
 
-## API Draft
+## API
 
+* [Environment variables](api-env-vars)
 * [Possible API Draft](possible-api-draft)
-
-## Interoperability documentation
-
 * [POST /certificates](routes-post-certificates)
 * [Using curl and OpenSSH client to connect](manual-openssh-client)
 
