@@ -10,6 +10,8 @@
 * **GSH_STORAGE_MAX_ATTEMPTS**: Maximum number of attempts the GSH must make to connect to the database after starting. This exists because the API can start faster than the database, so it waits a few times until the database starts before it fails.
 * **GSH_STORAGE_URI**: DSN to connect on MySQL database (Another examples on [Go-sql-driver documentation](https://github.com/go-sql-driver/mysql#dsn-data-source-name)).
 * **GSH_STORAGE_DEBUG**: When enabled, the database driver prints out queries.
+* **GSH_EXTERNAL_AUTHORITY**: When enabled, gsh-api will use an external authority to sign the ssh certificate.
+* **GSH_VAULT_SECRET_ID**: Secret_id for AppRole authentication against Vault (only if using Vault as external authority).
 
 ```
 export PORT=8000
