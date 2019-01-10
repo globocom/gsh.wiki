@@ -1,5 +1,7 @@
 # Welcome to the gsh wiki!
 
+* [Possible solutions that are simpler (and wrong!)](simpler-and-wrong-solutions)
+
 ## API
 
 * [Environment variables](api-env-vars)
