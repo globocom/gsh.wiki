@@ -10,3 +10,7 @@
 ## UI
 
 * [Environment variables](ui-env-vars)
+
+## CLI
+
+* [Using cobra to generate new commands](cli-using-cobra)
