@@ -18,3 +18,7 @@
 * [Using cobra to generate new commands](cli-using-cobra)
 * [How CLI client works](cli-how-client-works)
 * [CLI commands](cli-commands)
+
+## Development
+
+* [Prepare environment to code gsh](dev-prepare-env)
