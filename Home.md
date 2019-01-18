@@ -21,6 +21,10 @@
 * [CLI commands](cli-commands)
 * [Issues with local ssh clients](cli-issues-local-ssh-client)
 
+## Agent
+
+* [Configuration](agent-configuration)
+
 ## Development
 
 * [Prepare environment to code gsh](dev-prepare-env)
