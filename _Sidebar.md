@@ -7,3 +7,5 @@
 - CLI
   - [Reference](https://github.com/globocom/gsh/wiki/cli-commands)
   - [How works](https://github.com/globocom/gsh/wiki/cli-how-client-works)
+- Agent
+  - [Configuration](https://github.com/globocom/gsh/wiki/agent-configuration)
