@@ -11,3 +11,7 @@ git clone git@github.com:globocom/gsh.git
 cd gsh
 dep ensure
 ```
+
+## Add new dependencies
+
+To add new dependencies, just run `dep ensure -add repo` before using them.
