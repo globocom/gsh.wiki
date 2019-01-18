@@ -19,6 +19,7 @@
 * [Using cobra to generate new commands](cli-using-cobra)
 * [How CLI client works](cli-how-client-works)
 * [CLI commands](cli-commands)
+* [Issues with local ssh clients](cli-issues-local-ssh-client)
 
 ## Development
 
