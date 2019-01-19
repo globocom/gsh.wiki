@@ -9,12 +9,18 @@ The sshd config must be changed in order to run gsh-agent on every authenticatio
 
 ```
 TrustedUserCAKeys /etc/ssh/cas.pub
-AuthorizedPrincipalsCommand /usr/local/bin/gsh-agent check-permission --key-id %i
+AuthorizedPrincipalsCommand /usr/local/bin/gsh-agent check-permission --key-id %i --username %u --api https://gsh-api.example.com
 AuthorizedPrincipalsCommandUser root
 ```
 
 * **TrustedUserCAKeys**: is file with CA Public key thats sshd should trust. It can have multiple values, one CA per line.
-* **AuthorizedPrincipalsCommand**: is how command sshd will run when a user is trying to authenticate using ssh-certificate. The `%i` is the `key-id` of the certificate of that authentication. More arguments that can be passed from sshd to the command can be found [here](https://man.openbsd.org/sshd_config#TOKENS).
+* **AuthorizedPrincipalsCommand**: is how command sshd will run when a user is trying to authenticate using ssh-certificate. 
+The arguments are:
+  * **--key-id** `%i`: is the `key-id` of the certificate used for authentication. 
+  * **--username** `%u`: is the `principals` of the certificate used for authentication.
+  * **--api**: is the GSH API endpoint (ex: https://gsh-api.example.com).
+
+  More arguments that can be passed from sshd to the command can be found [here](https://man.openbsd.org/sshd_config#TOKENS).
 * **AuthorizedPrincipalsCommandUser**: is which user will run the command defined in `AuthorizedPrincipalsCommand`
 
 
