@@ -12,19 +12,17 @@ After the validations, a certificate is issued and made available to the user fo
 - **GSH Command** (git `command` folder) is responsible for making auditing of the commands executed on the servers possible. When generating a certificate, the GSH API can include the force-command attribute where the OpenSSH server will run the GSH Command. This binary will send all the commands to the GSH API making it possible to audit everything that was done using the certificate issued for that connection.
 The command is also responsible for enabling remote management of sessions, for example by enabling unauthorized session interruption.
 
-- **GSH Agent** is responsible for periodically rotating the CA keys on the servers and signing the host keys in order to avoid TOFU problems. It runs in crontab and is installed by the GSH API.
-
-- **GSH Principals** is responsible for confirming the mapping performed on the server-side certificate. It runs every time a certificate authentication is performed on the OpenSSH server and queries the GSH API to confirm the operation.
+- **GSH Agent** (git `agent` folder) is responsible for confirming the mapping performed on the server-side certificate. It runs every time a certificate authentication is performed on the OpenSSH server and queries the GSH API to confirm the operation. In the future, GSH Agent may be responsible for periodically rotating the CA keys on the servers and signing the host keys in order to avoid TOFU problems (running in crontab for example).
 
 ## User flow (terminal)
 
-1. User runs `gsh 10.10.10.10` client
-2. The client checks to see if an OpenID Connect JWT already exists in the `~/.gsh` directory of the user. If it exists and it is valid, it goes to step 1.5, if it does not exist or is not valid, it continues in 1.2
-3. The client starts a local web server and redirects the user to the OpenID provider by pointing the local web server as the return URL
+1. User runs `gsh host-connect 10.10.10.10` client
+2. The client checks to see if an OpenID Connect JWT already exists in credentials manager of the user for current target. If it exists and it is valid, it goes to step 6, if it does not exist or is not valid, it continues in 3
+3. The client starts a local web server and redirects the user to the OpenID Connect provider by pointing the local web server as the return URL
 4. The user authenticates and the browser redirects the `code` to the client on the local web server
-5. The client, with `code`, requests the user's access token (JWT).
+5. The client, with `code`, requests the user's access and refresh token (JWT).
 6. The client, with the user's JWT, generates an SSH key pair and sends [a request to the API](https://github.com/globocom/gsh/wiki/routes-post-certificates)
-7. The API processes the request, verifying that the user has the appropriate permissions and generates a certificate for the user
+7. The API processes the request, verifying that the user has the appropriate permissions (**TODO**) and generates a certificate for the user 
 8. The client, with the SSH certificate and the keys already generated, makes a connection [using SSH on the server](https://github.com/globocom/gsh/wiki/manual-openssh-client)
 
 ## User flow (web)
@@ -35,10 +33,10 @@ The command is also responsible for enabling remote management of sessions, for 
 4. The web interface generates a certificate for the user
 5. The user uses the certificate to [connect to the server](https://github.com/globocom/gsh/wiki/manual-openssh-client)
 
-## Server flow
+## Remote host flow
 
 1. The server receives the connection with the user's certificate
-2. The SSH server checks if the certificate is signed by [one of the configured CAs] (https://man.openbsd.org/sshd_config#TrustedUserCAKeys)
-3. The SSH server checks if the `principal` attribute in the certificate is valid using [gsh-command] (https://man.openbsd.org/sshd_config#AuthorizedPrincipalsCommand)
-4. `gsh-command` receives the parameters of the certificate and verifies in the GSH API if that connection should be authorized. If it is not, it blocks the connection, if it does, it returns the [server-expected configuration] (http://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT)
-5. The SSH server checks whether the certificate has the `force-command` attribute. If it does, it executes `gsh-shell` which makes it possible to audit the commands performed on the accessed host.
+2. The SSH server checks if the certificate is valid and if is signed by [one of the configured CAs] (https://man.openbsd.org/sshd_config#TrustedUserCAKeys)
+3. The SSH server checks if the `principal` attribute in the certificate is valid using gsh-agent configured at [AuthorizedPrincipalsCommand](https://man.openbsd.org/sshd_config#AuthorizedPrincipalsCommand)
+4. `gsh-agent` receives the parameters of the certificate (`key-id` and `username`) and verifies in the GSH API if that connection should be authorized. If it is not, it blocks the connection, if it does, it returns the [server-expected configuration](http://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT)
+5. The SSH server checks whether the certificate has the `force-command` attribute. If it does, it executes `gsh-shell` which makes it possible to audit the commands performed on the accessed host. (**TODO**)
