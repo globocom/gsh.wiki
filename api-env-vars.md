@@ -35,6 +35,7 @@ GSH is compatible with environment variables and config files. To use config fil
 * **GSH_OIDC_REALM**: OpenID Connect realm used (ex: `oidc`)
 * **GSH_OIDC_AUDIENCE**: OpenID Connect audience send on JWTs (ex: `gsh`)
 * **GSH_OIDC_CLAIM**: OpenID Connect claim read from JWTs to determine username on GSH CLI (ex: `preferred_username` or `email`)
+* **GSH_OIDC_AUTHORIZED_PARTY**: OpenID Connect authorized party sent on JWTs (ex: `gsh`)
 ***
 
 
@@ -68,6 +69,7 @@ export GSH_OIDC_BASE_URL="https://oidc.example.com/auth/realms"
 export GSH_OIDC_REALM="oidc"
 export GSH_OIDC_AUDIENCE="gsh"
 export GSH_OIDC_CLAIM="preferred_username"
+export GSH_OIDC_AUTHORIZED_PARTY="gsh"
 ```
 
 
@@ -128,6 +130,7 @@ Example (config file with external CA - config/config.json):
     "oidc_base_url": "https://oidc.example.com",
     "oidc_realm": "oidc",
     "oidc_audience": "gsh",
-    "oidc_claim": "preferred_username"
+    "oidc_claim": "preferred_username",
+    "oidc_authorized_party": "gsh"
 }
 ```
