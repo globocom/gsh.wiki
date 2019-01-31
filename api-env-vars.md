@@ -103,6 +103,7 @@ export GSH_OIDC_BASE_URL="https://oidc.example.com/auth/realms"
 export GSH_OIDC_REALM="oidc"
 export GSH_OIDC_AUDIENCE="gsh"
 export GSH_OIDC_CLAIM="preferred_username"
+export GSH_OIDC_AUTHORIZED_PARTY="gsh"
 ```
 
 Example (config file with external CA - config/config.json):
