@@ -14,6 +14,9 @@ The command is also responsible for enabling remote management of sessions, for 
 
 - **GSH Agent** (git `agent` folder) is responsible for confirming the mapping performed on the server-side certificate. It runs every time a certificate authentication is performed on the OpenSSH server and queries the GSH API to confirm the operation. In the future, GSH Agent may be responsible for periodically rotating the CA keys on the servers and signing the host keys in order to avoid TOFU problems (running in crontab for example).
 
+## User flow (docker)
+[[/images/gsh_docker.gif]]
+
 ## User flow (terminal)
 
 1. User runs `gsh host-connect 10.10.10.10` client
