@@ -20,6 +20,7 @@
 * [How CLI client works](cli-how-client-works)
 * [CLI commands](cli-commands)
 * [Issues with local ssh clients](cli-issues-local-ssh-client)
+* [Install GSH with HomeBrew](cli-install-with-homebrew)
 
 ## Agent
 
