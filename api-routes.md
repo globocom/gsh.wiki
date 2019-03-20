@@ -21,3 +21,5 @@ This page has documentation to interact with GSH API.
 * [POST /authz/roles](api-routes-post-authz-roles): Create new role (for admin users)
 * [DELETE /authz/roles/:role](api-routes-delete-authz-roles_role): Removes a role by id (for admin users)
 * [POST /authz/roles/:role/:user](api-routes-post-authz-roles_role_user): Associate a role to an user (for admin users)
+* [DELETE /authz/roles/:role/:user](api-routes-delete-authz-roles_role_user): Disassociate a role to an user (for admin users)
+* [GET /authz/user/:user](api-routes-get-authz-user_user): Returns all registred roles to informed user (for admin users)
