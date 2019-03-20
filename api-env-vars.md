@@ -38,6 +38,9 @@ GSH is compatible with environment variables and config files. To use config fil
 * **GSH_OIDC_AUTHORIZED_PARTY**: OpenID Connect authorized party sent on JWTs (ex: `gsh`)
 ***
 
+* **GSH_PERM_ADMIN**: Users with admin permissions (this users can manipulate permissions)
+* **GSH_CASBIN_URI**: DSN to permissions storage (can be same as GSH_STORAGE_URI)
+***
 
 Example (environment variables with local CA):
 ```
@@ -70,6 +73,10 @@ export GSH_OIDC_REALM="oidc"
 export GSH_OIDC_AUDIENCE="gsh"
 export GSH_OIDC_CLAIM="preferred_username"
 export GSH_OIDC_AUTHORIZED_PARTY="gsh"
+
+# casbin
+export GSH_PERM_ADMIN=admin@example.com
+export GSH_CASBIN_URI='user:pass@tcp(127.0.0.1:3306)/gsh?charset=utf8&parseTime=True&multiStatements=true'
 ```
 
 
@@ -104,6 +111,10 @@ export GSH_OIDC_REALM="oidc"
 export GSH_OIDC_AUDIENCE="gsh"
 export GSH_OIDC_CLAIM="preferred_username"
 export GSH_OIDC_AUTHORIZED_PARTY="gsh"
+
+# casbin
+export GSH_PERM_ADMIN=admin@example.com
+export GSH_CASBIN_URI='user:pass@tcp(127.0.0.1:3306)/gsh?charset=utf8&parseTime=True&multiStatements=true'
 ```
 
 Example (config file with external CA - config/config.json):
@@ -133,5 +144,8 @@ Example (config file with external CA - config/config.json):
     "oidc_audience": "gsh",
     "oidc_claim": "preferred_username",
     "oidc_authorized_party": "gsh"
+
+    "perm_admin": "admin@example.com",
+    "casbin_uri": "user:pass@tcp(127.0.0.1:3306)/gsh?charset=utf8&parseTime=True&multiStatements=true"
 }
 ```
