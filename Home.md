@@ -7,7 +7,7 @@
 
 * [Environment variables](api-env-vars)
 * [Possible API Draft](possible-api-draft)
-* [POST /certificates](routes-post-certificates)
+* [API Routes](api-routes)
 * [Using curl and OpenSSH client to connect](manual-openssh-client)
 
 ## UI
