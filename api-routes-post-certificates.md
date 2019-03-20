@@ -1,6 +1,6 @@
 # POST /certificates
 
-This route receives a public key from a user and returns a valid certificate with the attributes sent.
+This route receives a certificate request with a public key from a user and returns a JSON with a valid certificate with the attributes sent.
 
 Attributes:
 - **key**: key that will be used in connection in the OpenSSH format
@@ -8,25 +8,42 @@ Attributes:
 - **remote_host**: IP address of the system to be accessed
 - **user_ip**: IP address where the user will access
 
-## CURL example
-
-### Request
+A certificate request is a JSON struct with follow fields:
 ```
-curl -v -H "Content-type: application/json" -o id_rsa-cert.pub -d '
 {
     "key":"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC1sB8sL1RATWY04/aLHlRiIyBc59h+Vr+kcK/RL6yYcT3PqAvzTHMlstXKbG9g4P18+DriHbOxeXQXRL/FZAJTE/kBs4iW/C75gxfny4scEq3xyAepk8R+812UKBN9QDivU7+LJ67YrmrZo8OmfhhVhqqvH8wIrjc85WuEpmqK7FcMZblcS4SgDMuOr11PWx36VNd5XRnRM0gfp3WFh3SRVqKHoH/39VHPHMz7LHt360EwKu9yslV7J0Jj631tG3p3061Nit/VOed6vRdFSE3na5FIwDw+LNvFJR8ahmAUKk1aMllBcRH8oXksDw5YufB84CRIr0znO/+8SIgcKXLl manoel.junior@twofish.local",
     "remote_user":"jim",
     "remote_host":"192.168.2.105",
     "user_ip":"192.168.2.5"
-} http://GSH_API/certificates  `
+}
 ```
-### Response
+
+## Example with `curl`
 
 ```
+$ curl -v -H "Authorization: JWT ***" localhost:8000/certificates -d @gsh-cert.json -H "Content-type: application/json" | jq .
+* TCP_NODELAY set
+* Connected to localhost (::1) port 8000 (#0)
+> POST /certificates HTTP/1.1
+> Host: localhost:8000
+> User-Agent: curl/7.54.0
+> Accept: */*
+> Authorization: JWT ***
+> Content-type: application/json
+> Content-Length: 508
+> 
+} [508 bytes data]
+* upload completely sent off: 508 out of 508 bytes
 < HTTP/1.1 200 OK
-< Content-Type: text/plain; charset=UTF-8
-< Date: Sun, 06 Jan 2019 17:23:01 GMT
-< Content-Length: 1642
+< Content-Type: application/json; charset=UTF-8
+< Date: Wed, 20 Mar 2019 22:26:39 GMT
+< Content-Length: 1652
 < 
-ssh-rsa-cert-v01@openssh.com AAAAHHNzaC1yc2EtY2VydC12MDFAb3BlbnNzaC5jb20AAAAgODTly4K0jJlNLyKhH7MCOuJtyIRf9NfUlRIekAzZLNUAAAADAQABAAABAQC1sB8sL1RATWY04/aLHlRiIyBc59h+Vr+kcK/RL6yYcT3PqAvzTHMlstXKbG9g4P18+DriHbOxeXQXRL/FZAJTE/kBs4iW/C75gxfny4scEq3xyAepk8R+812UKBN9QDivU7+LJ67YrmrZo8OmfhhVhqqvH8wIrjc85WuEpmqK7FcMZblcS4SgDMuOr11PWx36VNd5XRnRM0gfp3WFh3SRVqKHoH/39VHPHMz7LHt360EwKu9yslV7J0Jj631tG3p3061Nit/VOed6vRdFSE3na5FIwDw+LNvFJR8ahmAUKk1aMllBcRH8oXksDw5YufB84CRIr0znO/+8SIgcKXLlAAAAAAAAAAAAAAABAAAAuHVzZXJbamltXSBmcm9tWzE5Mi4xNjguMi41XSBjb21tYW5kW10gc3NoS2V5WzgwOjI5OmY3OmZjOjFkOjFhOjdmOjRiOmM4OjJhOjJhOmUwOjA4OmU2OmQzOjMyXSBjYVtTSEEyNTY6OU5zLzdHamwxVVFReXBodElLREdZZCtPeUJkVjVrWnNRK3lmaVhzdDg0Y10gdmFsaWQgdG9bMjAxOS0wMS0wNlQxNTozMzowMS0wMjowMF0AAAAHAAAAA2ppbQAAAABcMjlXAAAAAFwyO80AAAA6AAAADWZvcmNlLWNvbW1hbmQAAAAAAAAADnNvdXJjZS1hZGRyZXNzAAAADwAAAAsxOTIuMTY4LjIuNQAAABIAAAAKcGVybWl0LXB0eQAAAAAAAAAAAAABFQAAAAdzc2gtcnNhAAAAASMAAAEBAPj/vg/zXKNBy+GjtW0dZfZ2LQUeCA5FhOiQPaCpKpLO7YMAA63Lb3KbGdDOAnTFS3K69dwA+oItlSO7aEkIfo7YNxCNb6tMIwoa6y3E1hdQI2N+lAhcg2lSQtbeKzpds7vvQ/j5UuSVWvRxBJZOCkXEHRaA7y8e2jWVHQg9kcDeTFCvcIj7AEkBPTUXQFJd/RxDWmiYPSdQ9FTq39y11jKk9YXsG2fjiZo1uenoWCBJi2DJ9gkE53ednJzGAKa7y2+KMHwbPhcuTm19YvtH31M9iF2JtkZx5qXXeWlJ7HgkcY60j2bUfqBIlZH/dor4t6BHcBOAHbm32C4Xe4jSRVMAAAEPAAAAB3NzaC1yc2EAAAEAftdd20Ng4UUU4Id7IHLxjYjrZMPcyyL+0HA+RpQ286+NiUzZN9gc4heRSFfP3BeVh5FksstwaktwtMNslC8YIRWuh2S9fuVSWiUP0gedYUnC/QN3J29VbKV3KeJoswGwb0mkNlKUrxKgZTI+4m93rLPzptJvyQw4n4xfEJQ8xw0kgkb5pgRpmc6Lvx64ZfidZr7heITkYNjuwxpCquLkHsEl2GyGgVpTb53a3IXr6ib8n7I9HOiuOn/wSXvirnDwA6aeJ0fO6+uNah96FW3fE1a8K4l2YYScbD/JX0glbl62GHTT39BHIV8MqLFdKgJMOVSo9C2ZxrUKnNhwpV2ZUA==
+{ [1652 bytes data]
+100  2160  100  1652  100   508  25061   7706 --:--:-- --:--:-- --:--:-- 25415
+* Connection #0 to host localhost left intact
+{
+  "certificate": "ssh-rsa-cert-v01@openssh.com AAAAHHNzaC1yc2EtY2VydC12MDFAb3BlbnNzaC5jb20AAAAgbR95jAgWRT7G8m/PGdPF2p0Mmm27YwUPFW4IAkovKk0AAAADAQABAAABAQC1sB8sL1RATWY04/aLHlRiIyBc59h+Vr+kcK/RL6yYcT3PqAvzTHMlstXKbG9g4P18+DriHbOxeXQXRL/FZAJTE/kBs4iW/C75gxfny4scEq3xyAepk8R+812UKBN9QDivU7+LJ67YrmrZo8OmfhhVhqqvH8wIrjc85WuEpmqK7FcMZblcS4SgDMuOr11PWx36VNd5XRnRM0gfp3WFh3SRVqKHoH/39VHPHMz7LHt360EwKu9yslV7J0Jj631tG3p3061Nit/VOed6vRdFSE3na5FIwDw+LNvFJR8ahmAUKk1aMllBcRH8oXksDw5YufB84CRIr0znO/+8SIgcKXLlAAAAAAAAAAAAAAABAAAAuHVzZXJbamltXSBmcm9tWzE5Mi4xNjguMi41XSBjb21tYW5kW10gc3NoS2V5WzgwOjI5OmY3OmZjOjFkOjFhOjdmOjRiOmM4OjJhOjJhOmUwOjA4OmU2OmQzOjMyXSBjYVtTSEEyNTY6UnhZTjFnUjVmdGRmT0lOYmJjVCtFWXY5Qk02QUp6cmNmejBJMGFhekVTQV0gdmFsaWQgdG9bMjAxOS0wMy0yMFQxOTozNjozOS0wMzowMF0AAAAHAAAAA2ppbQAAAABckr4BAAAAAFySwHcAAAAlAAAADnNvdXJjZS1hZGRyZXNzAAAADwAAAAsxOTIuMTY4LjIuNQAAABIAAAAKcGVybWl0LXB0eQAAAAAAAAAAAAABFwAAAAdzc2gtcnNhAAAAAwEAAQAAAQEAwx+ItUCrHB1iIZn0QULjG8gY6i8IaP7bty1haIsNWcqnETLxgrYiiCh+k6hoa7JxzR3Bg9TFi4pJn2t6rgAxczoP0U5KIRy1MZLxVd8TF9crmq6LCYW+c6EwRHwyHy0CIUo3iqBhQfdYTs16cbXnZ3hbod6g+w4ymFkEpMmyiYQZDjODxgJR7v2kXspwc/Oy5B9lO3ST4EYn7CQxqtwsbFubjGBi2BMouOmLXHGCaCzhhXLq6e+8WMa+ug9g7ydX3gBCGT5ZAAeTw9jw1fZ4P9m4kOHBfFRRkXk83HUhmIAI48KxmLqvhI53wW4tpSbO6El1Yl2wS2qn6O9LEM3Y3QAAAQ8AAAAHc3NoLXJzYQAAAQB0qQdzqRCIExRQhHI/PgV91PpCTmd91TAo4bs/fKXSYrMX+d9vW/VFLlXWzwK6Z1B8564aOVSi3Rma1FWYpnmi4lGKCswa1fLqLI55iwlNKUTYtC4q1oX7cFbIAnt7rEnhxDBWQcn9WselERpxVQeloU64igKP9fGKb10hzVYecHUvYkyUcZPJBwr7YoAzIihfzE+IYLqAmkGXxuUBTqJ0e1Iirn9IGZG6GRGqJNi383ukevT+5x2h8wuxNzpvYCoKXVyQhlFnMDWTu0/G1QHzUZWgGQzq2BnaeWs8uuYMCAel2NZnoMIqy5VldSDALQfBBKosicEE1/kGpwraC/yZ\n",
+  "result": "success"
+}
 ```
