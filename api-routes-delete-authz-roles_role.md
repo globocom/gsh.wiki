@@ -5,7 +5,7 @@ Removes a role by id. This route only can be used by admin users. This users are
 ### Example with `curl`
 
 ```
-$ curl -v -H "Authorization: JWT ***" localhost:8000/authz/roles/admin-supseg -X DELETE -H "Content-type: application/json"
+$ curl -v -H "Authorization: JWT ***" localhost:8000/authz/roles/admin-test -X DELETE -H "Content-type: application/json"
 * TCP_NODELAY set
 * Connected to localhost (::1) port 8000 (#0)
 > DELETE /authz/roles/admin-supseg HTTP/1.1
