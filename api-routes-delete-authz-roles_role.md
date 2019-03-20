@@ -8,7 +8,7 @@ Removes a role by id. This route only can be used by admin users. This users are
 $ curl -v -H "Authorization: JWT ***" localhost:8000/authz/roles/admin-test -X DELETE -H "Content-type: application/json"
 * TCP_NODELAY set
 * Connected to localhost (::1) port 8000 (#0)
-> DELETE /authz/roles/admin-supseg HTTP/1.1
+> DELETE /authz/roles/admin-test HTTP/1.1
 > Host: localhost:8000
 > User-Agent: curl/7.54.0
 > Accept: */*
