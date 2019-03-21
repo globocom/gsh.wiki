@@ -2,6 +2,8 @@
 
 This route receives a certificate request with a public key from a user and returns a JSON with a valid certificate with the attributes sent.
 
+This route requires the user to have permissions related to the attributes of his request. A page explaining how permissions work is [available here](https://github.com/globocom/gsh/wiki/api-permissions) and the route for [adding roles](https://github.com/globocom/gsh/wiki/api-routes-post-authz-roles) and [associating roles with users](https://github.com/globocom/gsh/wiki/api-routes-post-authz-roles_role_user) as well.
+
 Attributes:
 - **key**: key that will be used in connection in the OpenSSH format
 - **remote_user**: user that will be used inside the remote system
