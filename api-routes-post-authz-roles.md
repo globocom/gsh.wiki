@@ -7,9 +7,9 @@ A role is a JSON struct with follow fields:
 ```
 {
     "id": "admin-test",
-    "remoteUser": "root",
-    "sourceIP": "10.0.0.0/24",
-    "targetIP": "10.0.0.0/8",
+    "remote_user": "root",
+    "user_ip": "10.0.0.0/24",
+    "remote_host": "10.0.0.0/8",
     "actions": "permit-pty"
 }
 ```
