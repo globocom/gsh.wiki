@@ -6,9 +6,10 @@
 ## API
 
 * [Environment variables](api-env-vars)
-* [Possible API Draft](possible-api-draft)
+* [Possible API Draft](api-possible-draft)
 * [API Routes](api-routes)
-* [Using curl and OpenSSH client to connect](manual-openssh-client)
+* [Using curl and OpenSSH client to connect](api-manual-openssh-client)
+* [Permissions](api-permissions)
 
 ## UI
 
