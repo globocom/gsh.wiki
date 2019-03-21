@@ -27,16 +27,16 @@ $ curl -v -H "Authorization: JWT ***" localhost:8000/authz/roles | jq .
   "roles": [
     {
       "id": "admin",
-      "remoteUser": "*",
-      "sourceIP": "0.0.0.0/0",
-      "targetIP": "0.0.0.0/0",
+      "remote_user": "*",
+      "user_ip": "0.0.0.0/0",
+      "remote_host": "0.0.0.0/0",
       "actions": "*"
     },
     {
       "id": "admin-test",
-      "remoteUser": "root",
-      "sourceIP": "10.0.0.0/24",
-      "targetIP": "10.0.0.0/8",
+      "remote_user": "root",
+      "user_ip": "10.0.0.0/24",
+      "remote_host": "10.0.0.0/8",
       "actions": "permit-pty"
     }
   ]
