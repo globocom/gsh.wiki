@@ -240,7 +240,7 @@ $ gsh role-assign <role id> <user>
 
 #### Example usage
 ```
-$ ./gsh role-assign example alice@example.com
+$ gsh role-assign example alice@example.com
 Using config file: /Users/manoel.junior/.gshc/config.yaml
 
 Role associated
@@ -255,7 +255,7 @@ $ gsh role-dissociate <role id> <user>
 
 #### Example usage
 ```
-$ ./gsh role-dissociate example alice@example.com
+$ gsh role-dissociate example alice@example.com
 Using config file: /Users/manoel.junior/.gshc/config.yaml
 
 Role disassociated
@@ -338,7 +338,7 @@ Minimum # of arguments: 2
 #### Example usage
 Example with dry flag:
 ```
-./gsh host-connect -d 10.10.10.1
+$ gsh host-connect -d 10.10.10.1
 Using config file: /Users/manoel.junior/.gshc/config.yaml
 
 ssh -i /Users/manoel.junior/.gshc/certs/prod/O5NZnvn47Mq9zfZfDm16nh9GQh1YesEj -i /Users/manoel.junior/.gshc/certs/prod/O5NZnvn47Mq9zfZfDm16nh9GQh1YesEj-cert.pub -l manoel.junior -p 22 10.10.10.1
@@ -355,7 +355,7 @@ Last login: Mon Mar 25 19:54:05 2019
 
 Example as root:
 ```
-$ ./gsh host-connect -u root 10.10.10.1
+$ gsh host-connect -u root 10.10.10.1
 Using config file: /Users/manoel.junior/.gshc/config.yaml
 
 Last login: Mon Mar 11 18:00:01 2019
