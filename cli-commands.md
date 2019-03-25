@@ -349,7 +349,7 @@ Example without dry flag:
 $ gsh host-connect 10.10.10.1
 Using config file: /Users/manoel.junior/.gshc/config.yaml
 
-Last login: Mon Mar 25 19:54:05 2019 from 10.127.36.213
+Last login: Mon Mar 25 19:54:05 2019
 -bash-4.2$
 ```
 
