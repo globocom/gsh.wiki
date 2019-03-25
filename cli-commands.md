@@ -2,6 +2,24 @@
 
 The Command Line Interface client for GSH has a subset of commands. This is a reference documentation about all possible commands using CLI client.
 
+##### Table of Contents  
+[Managing remote GSH API endpoints](#managing-remote-gsh-api-endpoints)  
+[Add a new target `target-add`](#add-a-new-target)  
+[List existing targets `target-list`](#list-existing-targets)  
+[Define one target as the current `target-set`](#define-one-target-as-the-current)  
+[Remove one target `target-remove`](#remove-one-target)  
+[Login `login`](#login)  
+[Managing roles](#managing-roles)  
+[Add a new role `role-add`](#add-a-new-role)  
+[List existing roles `role-list`](#list-existing-roles)  
+[Remove one role `role-remove`](#remove-one-role)  
+[Assign a role to an user `role-assign`](#assign-a-role-to-an-user)  
+[Dissociates a role from an user `role-dissociate`](#dissociates-a-role-from-an-user)  
+[List users with a role `role-list-users`](#list-users-with-a-role)  
+[Connect at host using GSH CLI `host-connnect`](#connect-at-host-using-gsh-cli)  
+
+
+***
 ## Managing remote GSH API endpoints
 
 Target is used to manage the address of the remote GSH API. Each target is identified by a label and a HTTP/HTTPS address. The client requires at least one target to connect to, there's no default target. A user may have multiple targets, but only one will be used at a time.
