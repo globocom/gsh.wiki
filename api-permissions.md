@@ -1,10 +1,34 @@
 # Permissions
 
-This page explain how Casbin Enforcer is used at GSH API.
+Permissions at GSH  are managed as roles. A role is a struct that contains all information to GSH verify if API can issue a OpenSSH Certificate for an user.
+
+Role struct is defined with several atributes:
+- **Remote Host or Target IP**: Defines destination IP which will be able to be connected using this role. Must be a CIDR.
+- **Source IP or User IP**: Defines source IP which will be allowed to initiate a connection to remote-host using this role. Must be a CIDR.
+- **Remote User**: Defines username that certificate holder should impersonate on the remote system. Examples: '*' (any user), '.' (same user used at request) or 'alice' (or other string for only impersonate Alice)
+- **Actions**: Defines a set of OpenSSH critical options which will be able to be used with this role
+
+Roles are validated using a deny-all enforcement, this way makes no correspondence always deny access. To make this, [Casbin](https://casbin.org/) check all roles at same time and if any of them results in a allow state, certificate request is issued.
+
+Each role can be assigned to one or more users. GSH CLI has a set of [commands to make assignments, dissociate, create, list and remove roles](https://github.com/globocom/gsh/wiki/cli-commands#managing-roles).
+
+## Use of Casbin Enforcer
+
+This page explain how [Casbin Enforcer](https://github.com/casbin/casbin) is used at GSH API.
 
 At each expression for enforcing, exists two main parts: a `p` part (means a role/**p**olicy part) and a `r` part (means a permission **r**equest part). For example, `p.id` means a Policy ID (stored at database) and `r.id` means a Request ID to be used to verify if user has the corresponding permission. 
 
 The following text explains each of the checks performed when a certificate is requested in the API (using [POST /certificates](https://github.com/globocom/gsh/wiki/api-routes-post-certificates)).
+
+The complete expression for **Enforcer** as follows:
+
+```
+(p.id == r.id) && "+
+"(p.remoteuser == '*' || r.remoteuser == p.remoteuser || ( p.remoteuser == '.' && r.remoteuser == r.currentuser) == true ) && "+
+"( ipMatch(r.sourceip, p.sourceip) ) && "+
+"( ipMatch(r.targetip, p.targetip) ) && "+
+"( p.actions == '*' || r.actions == p.actions )
+```
 
 ### Checking for `id`
 
