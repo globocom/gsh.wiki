@@ -86,6 +86,24 @@ Using config file: /Users/manoel.junior/.gshc/config.yaml
 ```
 
 ***
+## Login
+
+```
+$ gsh login
+```
+
+Initiates a new gsh session for a user
+
+#### Example usage
+```
+$ gsh login
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+Successfully logged in!
+```
+
+
+***
 ## Managing roles
 
 Roles are used to control how users can use GSH API to issue certificates for them. Roles can control:
@@ -300,8 +318,28 @@ Flags:
 Minimum # of arguments: 2
 
 #### Example usage
+Example with dry flag:
 ```
-$ gsh host-connect -d 10.10.10.1
+./gsh host-connect -d 10.10.10.1
 Using config file: /Users/manoel.junior/.gshc/config.yaml
 
+ssh -i /Users/manoel.junior/.gshc/certs/prod/O5NZnvn47Mq9zfZfDm16nh9GQh1YesEj -i /Users/manoel.junior/.gshc/certs/prod/O5NZnvn47Mq9zfZfDm16nh9GQh1YesEj-cert.pub -l manoel.junior -p 22 10.10.10.1
+```
+
+Example without dry flag:
+```
+$ gsh host-connect 10.10.10.1
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+Last login: Mon Mar 25 19:54:05 2019 from 10.127.36.213
+-bash-4.2$
+```
+
+Example as root:
+```
+$ ./gsh host-connect -u root 10.10.10.1
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+Last login: Mon Mar 11 18:00:01 2019
+[root@example ~]
 ```
