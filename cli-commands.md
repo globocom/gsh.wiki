@@ -10,7 +10,7 @@ Target is used to manage the address of the remote GSH API. Each target is ident
 ### Add a new target
 
 ```
-$ gshc target-add <label> <target> [--set-current|-s]
+$ gsh target-add <label> <target> [--set-current|-s]
 ```
 
 Adds a new entry to the list of available targets
@@ -226,13 +226,13 @@ Role disassociated
 ```
 
 ***
-### List user with a role
+### List users with a role
 
 ```
 gsh role-list-users <id or label>
 ```
 
-
+List users associated with a role.
 
 ```
 $ gsh role-list-users example
@@ -245,4 +245,63 @@ Using config file: /Users/manoel.junior/.gshc/config.yaml
 | example | *           | 10.10.0.0/24 | 10.10.10.0/24 | permit-pty | bob@example.com     |
 | example | *           | 10.10.0.0/24 | 10.10.10.0/24 | permit-pty | charlie@example.com |
 +---------+-------------+--------------+---------------+------------+---------------------+
+```
+
+## Connect at host using GSH CLI
+
+### Host connect
+
+```
+$ gsh host-connect|h|c [--dry|-d] [--key-type|-t] [--port|-p] [--source|-s] [--username|-u] <IP>
+```
+
+Opens a remote shell inside host, using SSH certificates
+
+Flags:
+
+<table>
+  <tr>
+    <td colspan="2">-d, --dry</td>
+  </tr>
+  <tr>
+    <td> </td>
+    <td>(= false) Does not connect to the remote host using SSH, just prints the command to be executed</td>
+  </tr>
+  <tr>
+    <td colspan="2">-t, --key-type</td>
+  </tr>
+  <tr>
+    <td> </td>
+    <td>(= rsa) Defines type of auto generated ssh key pair</td>
+  </tr>
+  <tr>
+    <td colspan="2">-p, --port</td>
+  </tr>
+  <tr>
+    <td> </td>
+    <td>(= 22) Defines destination port used to connect remote host</td>
+  </tr>
+  <tr>
+    <td colspan="2">-s, --source</td>
+  </tr>
+  <tr>
+    <td> </td>
+    <td>(= local ip address) Defines user IP used as source to remote host</td>
+  </tr>
+  <tr>
+    <td colspan="2">-u, --username</td>
+  </tr>
+  <tr>
+    <td> </td>
+    <td>(= from OIDC token) Defines remote user used on remote host</td>
+  </tr>
+</table>
+
+Minimum # of arguments: 2
+
+#### Example usage
+```
+$ gsh host-connect -d 10.10.10.1
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
 ```
