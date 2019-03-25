@@ -6,6 +6,7 @@ The Command Line Interface client for GSH has a subset of commands. This is a re
 
 Target is used to manage the address of the remote GSH API. Each target is identified by a label and a HTTP/HTTPS address. The client requires at least one target to connect to, there's no default target. A user may have multiple targets, but only one will be used at a time.
 
+***
 ### Add a new target
 
 ```
@@ -28,26 +29,220 @@ Flags:
 
 Minimum # of arguments: 2
 
+#### Example usage
+```
+$ gsh target-add example https://gsh-api.example.com
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+```
+
+***
 ### List existing targets
 
 ```
-$ tsuru target-list
+$ gsh target-list
 ```
 
 Displays the list of targets, marking the current with `*`.
 
+#### Example usage
+```
+$ gsh target-list
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+* example (https://gsh-api.example.com)
+```
+
+***
 ### Define one target as the current
 
 ```
-$ tsuru target-set <label>
+$ gsh target-set <label>
 ```
 
 Define one target as the current from list. If there is a target selected as current, it will be deactivated and the target chosen will become current.
 
+#### Example usage
+```
+$ gsh target-set example
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+```
+
+***
 ### Remove one target
 
 ```
-$ tsuru target-remove <label>
+$ gsh target-remove <label>
 ```
 
 Removes one target from the list. If the removed target is the current target, no other target is selected as current, so it is necessary to use `target-set` command to define a new current target.
+
+#### Example usage
+```
+$ gsh target-remove example 
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+```
+
+***
+## Managing roles
+
+Roles are used to control how users can use GSH API to issue certificates for them. Roles can control:
+* users sources IP allowed to connect at servers with GSH Agent (user-ip)
+* destination IP of servers with GSH Agent (remote-host)
+* user that be allowed impersonate at servers (remote-user)
+* permissions or critical options set at OpenSSH certificate (actions)
+
+***
+### Add a new role
+
+```
+$ gsh role-add <id or label> [--user-ip|-s] [--remote-host|-d] [--remote-user|-u] [--actions|-a]
+```
+
+Adds a new role.
+
+Flags:
+
+<table>
+  <tr>
+    <td colspan="2">-s, --user-ip</td>
+  </tr>
+  <tr>
+    <td> Required</td>
+    <td> Define a network allowed to connect at servers.</td>
+  </tr>
+  <tr>
+    <td colspan="2">-d, --remote-host</td>
+  </tr>
+  <tr>
+    <td> Required</td>
+    <td> Define a server network that this role enable access.</td>
+  </tr>
+  <tr>
+    <td colspan="2">-u, --remote-user</td>
+  </tr>
+  <tr>
+    <td> Required</td>
+    <td> Define username that will be impersonated by user at the server after login. This param accepts * (any) that means a user defined username. This params accepts . (self) that means same user used at login and this param can accept a fixed string (like 'operator', for example).</td>
+  </tr>
+  <tr>
+    <td colspan="2">-a, --actions</td>
+  </tr>
+  <tr>
+    <td> Required</td>
+    <td> (="permit-pty") Defines certificate critical options.</td>
+  </tr>
+</table>
+
+Minimum # of arguments: 1
+
+#### Example usage
+```
+$ gsh role-add example -s 10.10.0.0/24 -d 10.10.10.0/24 -u '*' -a permit-pty
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+Role created
+```
+
+***
+### List existing roles
+
+```
+$ gsh role-list
+```
+
+Displays the list of roles. If a user is provided, roles for this user is listed. To list roles for current user, use `gsh role-list-me`.
+
+#### Example usage
+```
+$ gsh role-list
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
++------------+-------------+----------------+---------------+------------+
+| ID         | Remote user | User IP        | Remote host   | Actions    |
++------------+-------------+----------------+---------------+------------+
+| example    | *           | 10.10.0.0/24   | 10.10.10.0/24 | permit-pty |
++------------+-------------+----------------+---------------+------------+
+```
+
+Or for a specific user:
+```
+$ gsh role-list alice@example.com
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
++----+-------------+---------+-------------+---------+
+| ID | Remote user | User IP | Remote host | Actions |
++----+-------------+---------+-------------+---------+
++----+-------------+---------+-------------+---------+
+```
+
+***
+### Remove one role
+
+```
+$ gsh role-remove <id or label>
+```
+
+Removes one role from the list.
+
+#### Example usage
+```
+$ gsh role-remove self-users
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+Role removed
+```
+
+***
+### Assign a role to an user
+
+```
+$ gsh role-assign <role id> <user>
+```
+
+#### Example usage
+```
+$ ./gsh role-assign example alice@example.com
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+Role associated
+```
+
+***
+### Dissociates a role from an user
+
+```
+$ gsh role-dissociate <role id> <user>
+```
+
+#### Example usage
+```
+$ ./gsh role-dissociate example alice@example.com
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
+Role disassociated
+```
+
+***
+### List user with a role
+
+```
+gsh role-list-users <id or label>
+```
+
+
+
+```
+$ gsh role-list-users example
+Using config file: /Users/manoel.junior/.gshc/config.yaml
+
++---------+-------------+--------------+---------------+------------+---------------------+
+| ID      | Remote user | User IP      | Remote host   | Actions    | Users               |
++---------+-------------+--------------+---------------+------------+---------------------+
+| example | *           | 10.10.0.0/24 | 10.10.10.0/24 | permit-pty | alice@example.com   |
+| example | *           | 10.10.0.0/24 | 10.10.10.0/24 | permit-pty | bob@example.com     |
+| example | *           | 10.10.0.0/24 | 10.10.10.0/24 | permit-pty | charlie@example.com |
++---------+-------------+--------------+---------------+------------+---------------------+
+```
