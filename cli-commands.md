@@ -50,7 +50,7 @@ Minimum # of arguments: 2
 #### Example usage
 ```
 $ gsh target-add example https://gsh-api.example.com
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 New target example -> https://gsh-api.example.com added to target list
 ```
@@ -67,7 +67,7 @@ Displays the list of targets, marking the current with `*`.
 #### Example usage
 ```
 $ gsh target-list
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 * example (https://gsh-api.example.com)
 ```
@@ -84,7 +84,7 @@ Define one target as the current from list. If there is a target selected as cur
 #### Example usage
 ```
 $ gsh target-set example
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 New target is example -> https://gsh-api.example.com
 ```
@@ -101,7 +101,7 @@ Removes one target from the list. If the removed target is the current target, n
 #### Example usage
 ```
 $ gsh target-remove example 
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 Target example -> https://gsh-api.example.com removed from target list
 ```
@@ -118,7 +118,7 @@ Initiates a new gsh session for a user
 #### Example usage
 ```
 $ gsh login
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 Successfully logged in!
 ```
@@ -180,7 +180,7 @@ Minimum # of arguments: 1
 #### Example usage
 ```
 $ gsh role-add example -s 10.10.0.0/24 -d 10.10.10.0/24 -u '*' -a permit-pty
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 Role created
 ```
@@ -197,7 +197,7 @@ Displays the list of roles. If a user is provided, roles for this user is listed
 #### Example usage
 ```
 $ gsh role-list
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 +------------+-------------+----------------+---------------+------------+
 | ID         | Remote user | User IP        | Remote host   | Actions    |
@@ -209,7 +209,7 @@ Using config file: /Users/manoel.junior/.gshc/config.yaml
 Or for a specific user:
 ```
 $ gsh role-list alice@example.com
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 +----+-------------+---------+-------------+---------+
 | ID | Remote user | User IP | Remote host | Actions |
@@ -229,7 +229,7 @@ Removes one role from the list.
 #### Example usage
 ```
 $ gsh role-remove self-users
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 Role removed
 ```
@@ -244,7 +244,7 @@ $ gsh role-assign <role id> <user>
 #### Example usage
 ```
 $ gsh role-assign example alice@example.com
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 Role associated
 ```
@@ -259,7 +259,7 @@ $ gsh role-dissociate <role id> <user>
 #### Example usage
 ```
 $ gsh role-dissociate example alice@example.com
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 Role disassociated
 ```
@@ -275,7 +275,7 @@ List users associated with a role.
 
 ```
 $ gsh role-list-users example
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 +---------+-------------+--------------+---------------+------------+---------------------+
 | ID      | Remote user | User IP      | Remote host   | Actions    | Users               |
@@ -342,15 +342,15 @@ Minimum # of arguments: 2
 Example with dry flag:
 ```
 $ gsh host-connect -d 10.10.10.1
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
-ssh -i /Users/manoel.junior/.gshc/certs/prod/O5NZnvn47Mq9zfZfDm16nh9GQh1YesEj -i /Users/manoel.junior/.gshc/certs/prod/O5NZnvn47Mq9zfZfDm16nh9GQh1YesEj-cert.pub -l manoel.junior -p 22 10.10.10.1
+ssh -i /Users/manoel.junior/.gsh/certs/prod/O5NZnvn47Mq9zfZfDm16nh9GQh1YesEj -i /Users/manoel.junior/.gsh/certs/prod/O5NZnvn47Mq9zfZfDm16nh9GQh1YesEj-cert.pub -l manoel.junior -p 22 10.10.10.1
 ```
 
 Example without dry flag:
 ```
 $ gsh host-connect 10.10.10.1
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 Last login: Mon Mar 25 19:54:05 2019
 -bash-4.2$
@@ -359,7 +359,7 @@ Last login: Mon Mar 25 19:54:05 2019
 Example as root:
 ```
 $ gsh host-connect -u root 10.10.10.1
-Using config file: /Users/manoel.junior/.gshc/config.yaml
+Using config file: /Users/manoel.junior/.gsh/config.yaml
 
 Last login: Mon Mar 11 18:00:01 2019
 [root@example ~]
