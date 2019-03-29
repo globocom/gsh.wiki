@@ -52,6 +52,7 @@ Minimum # of arguments: 2
 $ gsh target-add example https://gsh-api.example.com
 Using config file: /Users/manoel.junior/.gshc/config.yaml
 
+New target example -> https://gsh-api.example.com added to target list
 ```
 
 ***
@@ -85,6 +86,7 @@ Define one target as the current from list. If there is a target selected as cur
 $ gsh target-set example
 Using config file: /Users/manoel.junior/.gshc/config.yaml
 
+New target is example -> https://gsh-api.example.com
 ```
 
 ***
@@ -101,6 +103,7 @@ Removes one target from the list. If the removed target is the current target, n
 $ gsh target-remove example 
 Using config file: /Users/manoel.junior/.gshc/config.yaml
 
+Target example -> https://gsh-api.example.com removed from target list
 ```
 
 ***
