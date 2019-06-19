@@ -1,6 +1,14 @@
 # GET /certificates/:serial
 
-Returns certificate info (primary used by GSH Agent). The certificate param at query string is certificate serial.
+Returns certificate info (primary used by GSH Agent). The serial param at query string is certificate serial (REQUIRED).
+
+Others params:
+- **certificate**: the base64 encoded-certificate (ex: `AAAAAxxas...=`)
+- **certificate_type**: the certificate type (ex: `ssh-rsa-cert-v01@openssh.com`)
+- **key_id**: the key-id from certificate (ex: `user[jim] from[192.168.2.5] command[] sshKey[80:29:f7:fc:1d:1a:7f:4b:c8:2a:2a:e0:08:e6:d3:32] ca[SHA256:RxYN1gR5ftdfOINbbcT+EYv9BM6AJzrcfz0I0aazESA] valid to[2019-03-20T19:36:39-03:00]` or `vault-approle-fingerprint`)
+- **key_fingerprint**: the public key fingerprint used for certificate (ex: `SHA256:AGTHsMpTALvkyaT2A0Fh5VzsyhAZWxgZH3BvXiyEQsI`)
+
+
 
 Certificate example (generated with [POST /certificates](https://github.com/globocom/gsh/wiki/api-routes-post-certificates)):
 ```
