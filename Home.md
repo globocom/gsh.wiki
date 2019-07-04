@@ -2,6 +2,7 @@
 
 * [Possible solutions that are simpler (and wrong!)](simpler-and-wrong-solutions)
 * [GSH Architecture](architecture)
+* [GSH Compatibility Matrix](compatibility-matrix)
 
 ## API
 
