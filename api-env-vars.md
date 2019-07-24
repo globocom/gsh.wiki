@@ -146,6 +146,7 @@ Example (config file with external CA - config/config.json):
     "oidc_realm": "oidc",
     "oidc_audience": "gsh",
     "oidc_claim": "preferred_username",
+    "oidc_claim_name": "PreferredUsername",
     "oidc_authorized_party": "gsh"
 
     "perm_admin": "admin@example.com",
