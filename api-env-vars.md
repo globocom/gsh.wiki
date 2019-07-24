@@ -34,7 +34,8 @@ GSH is compatible with environment variables and config files. To use config fil
 * **GSH_OIDC_BASE_URL**: OpenID Connect base URL used as provider (ex: `https://oidc.example.com/auth/realms`)
 * **GSH_OIDC_REALM**: OpenID Connect realm used (ex: `oidc`)
 * **GSH_OIDC_AUDIENCE**: OpenID Connect audience send on JWTs (ex: `gsh`)
-* **GSH_OIDC_CLAIM**: OpenID Connect claim read from JWTs to determine username on GSH CLI (ex: `preferred_username` or `email`)
+* **GSH_OIDC_CLAIM**: OpenID Connect claim read from JWTs to determine username on GSH CLI (ex: `PreferredUsername` or `Email`). Your value is the atribute name from JWT struct at GSH code (look [here](https://github.com/globocom/gsh/blob/master/api/handlers/jwt.go#L20)). **DEPRECATED**
+* **GSH_OIDC_CLAIM_NAME**: OpenID Connect claim read from JWTs to determine username on GSH CLI (ex: `preferred_username` or `email`). Your value is the atribute name inside JWTs.
 * **GSH_OIDC_AUTHORIZED_PARTY**: OpenID Connect authorized party sent on JWTs (ex: `gsh`)
 ***
 
@@ -71,7 +72,8 @@ export GSH_CA_SIGNED_CERT_DURATION=600000000000
 export GSH_OIDC_BASE_URL="https://oidc.example.com/auth/realms"
 export GSH_OIDC_REALM="oidc"
 export GSH_OIDC_AUDIENCE="gsh"
-export GSH_OIDC_CLAIM="preferred_username"
+export GSH_OIDC_CLAIM="PreferredUsername"
+export GSH_OIDC_CLAIM_NAME="preferred_username"
 export GSH_OIDC_AUTHORIZED_PARTY="gsh"
 
 # casbin
@@ -109,7 +111,8 @@ export GSH_CA_SIGNED_CERT_DURATION=600000000000
 export GSH_OIDC_BASE_URL="https://oidc.example.com/auth/realms"
 export GSH_OIDC_REALM="oidc"
 export GSH_OIDC_AUDIENCE="gsh"
-export GSH_OIDC_CLAIM="preferred_username"
+export GSH_OIDC_CLAIM="PreferredUsername"
+export GSH_OIDC_CLAIM_NAME="preferred_username"
 export GSH_OIDC_AUTHORIZED_PARTY="gsh"
 
 # casbin
