@@ -39,7 +39,7 @@ The command is also responsible for enabling remote management of sessions, for 
 ## Remote host flow
 
 1. The server receives the connection with the user's certificate
-2. The SSH server checks if the certificate is valid and if is signed by [one of the configured CAs] (https://man.openbsd.org/sshd_config#TrustedUserCAKeys)
+2. The SSH server checks if the certificate is valid and if is signed by [one of the configured CAs](https://man.openbsd.org/sshd_config#TrustedUserCAKeys)
 3. The SSH server checks if the `principal` attribute in the certificate is valid using gsh-agent configured at [AuthorizedPrincipalsCommand](https://man.openbsd.org/sshd_config#AuthorizedPrincipalsCommand)
 4. `gsh-agent` receives the parameters of the certificate (`key-id` and `username`) and verifies in the GSH API if that connection should be authorized. If it is not, it blocks the connection, if it does, it returns the [server-expected configuration](http://man.openbsd.org/sshd.8#AUTHORIZED_KEYS_FILE_FORMAT)
 5. The SSH server checks whether the certificate has the `force-command` attribute. If it does, it executes `gsh-shell` which makes it possible to audit the commands performed on the accessed host. (**TODO**)
