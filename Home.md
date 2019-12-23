@@ -6,7 +6,7 @@
 
 ## API
 
-* [Environment variables](api-env-vars)
+* [Environment variables](api-env-vars) [before v0.2](api-env-vars-0.1)
 * [Possible API Draft](api-possible-draft)
 * [API Routes](api-routes)
 * [Using curl and OpenSSH client to connect](api-manual-openssh-client)

@@ -34,6 +34,9 @@ GSH is compatible with environment variables and config files. To use config fil
 * **GSH_OIDC_BASE_URL**: OpenID Connect base URL used as provider (ex: `https://oidc.example.com/auth/realms`)
 * **GSH_OIDC_REALM**: OpenID Connect realm used (ex: `oidc`)
 * **GSH_OIDC_AUDIENCE**: OpenID Connect audience send on JWTs (ex: `gsh`)
+* **GSH_OIDC_ISSUER**: OpenID Connect issuer send on JWTs (ex: `https://oidc.example.com/`)
+* **GSH_OIDC_CERTS**: OpenID Connect endpoint with JWKs used to sign JWTs (ex: `https://oidc.example.com/.well-known/jwks.json`)
+* **GSH_OIDC_CALLBACK_PORT**: Port to be used at gsh cli (ex: `30000`)
 * **GSH_OIDC_CLAIM**: OpenID Connect claim read from JWTs to determine username on GSH CLI (ex: `PreferredUsername` or `Email`). Your value is the atribute name from JWT struct at GSH code (look [here](https://github.com/globocom/gsh/blob/master/api/handlers/jwt.go#L20)). **DEPRECATED**
 * **GSH_OIDC_CLAIM_NAME**: OpenID Connect claim read from JWTs to determine username on GSH CLI (ex: `preferred_username` or `email`). Your value is the atribute name inside JWTs.
 * **GSH_OIDC_AUTHORIZED_PARTY**: OpenID Connect authorized party sent on JWTs (ex: `gsh`)
@@ -75,6 +78,9 @@ export GSH_OIDC_AUDIENCE="gsh"
 export GSH_OIDC_CLAIM="PreferredUsername"
 export GSH_OIDC_CLAIM_NAME="preferred_username"
 export GSH_OIDC_AUTHORIZED_PARTY="gsh"
+export GSH_OIDC_ISSUER="https://oidc.example.com/"
+export GSH_OIDC_CERTS="https://oidc.example.com/.well-known/jwks.json"
+export GSH_OIDC_CALLBACK_PORT="30000"
 
 # casbin
 export GSH_PERM_ADMIN=admin@example.com
@@ -114,6 +120,9 @@ export GSH_OIDC_AUDIENCE="gsh"
 export GSH_OIDC_CLAIM="PreferredUsername"
 export GSH_OIDC_CLAIM_NAME="preferred_username"
 export GSH_OIDC_AUTHORIZED_PARTY="gsh"
+export GSH_OIDC_ISSUER="https://oidc.example.com/"
+export GSH_OIDC_CERTS="https://oidc.example.com/.well-known/jwks.json"
+export GSH_OIDC_CALLBACK_PORT="30000"
 
 # casbin
 export GSH_PERM_ADMIN=admin@example.com
@@ -147,7 +156,10 @@ Example (config file with external CA - config/config.json):
     "oidc_audience": "gsh",
     "oidc_claim": "preferred_username",
     "oidc_claim_name": "PreferredUsername",
-    "oidc_authorized_party": "gsh"
+    "oidc_authorized_party": "gsh",
+    "oidc_issuer": "https://oidc.example.com/",
+    "oidc_certs": "https://oidc.example.com/.well-known/jwks.json",
+    "oidc_callback_port": "30000",
 
     "perm_admin": "admin@example.com",
     "casbin_uri": "user:pass@tcp(127.0.0.1:3306)/gsh?charset=utf8&parseTime=True&multiStatements=true"
