@@ -63,7 +63,7 @@ Uma vez com esses dados, vamos gerar o seguinte arquivo de configuração:
     "storage_max_attempts": 2,
     "storage_max_connections": 3,
     "storage_debug": false,
-    "storage_uri": "user:pass@tcp(127.0.0.1:3306)/gsh?charset=utf8&parseTime=True&multiStatements=true",
+    "storage_uri": "usuário:senha@tcp(dominio.ou.ip:3306)/nome-do-banco?charset=utf8&parseTime=True&multiStatements=true&tls=skip-verify",
 
     "ca_external": false,
     "ca_private_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA+P++D/Nco0HL4aO1bR1l9nYtBR4IDkWE6JA9oKkqks7tgwAD\n...\njYCr2L+LUThahAKVSHDkIMk7i3skoAAmB2F0j6QLux9vW3+MD0cs\n-----END RSA PRIVATE KEY-----",
@@ -81,7 +81,7 @@ Uma vez com esses dados, vamos gerar o seguinte arquivo de configuração:
     "oidc_callback_port": "30000",
 
     "perm_admin": "admin@example.com",
-    "casbin_uri": "user:pass@tcp(127.0.0.1:3306)/gsh?charset=utf8&parseTime=True&multiStatements=true"
+    "casbin_uri": "usuário:senha@tcp(dominio.ou.ip:3306)/nome-do-banco?charset=utf8&parseTime=True&multiStatements=true&tls=skip-verify"
 }
 ```
 
