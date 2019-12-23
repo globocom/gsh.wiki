@@ -12,6 +12,9 @@
 * [Using curl and OpenSSH client to connect](api-manual-openssh-client)
 * [Permissions](api-permissions)
 
+* [Tutorial: Configure GSH API with Auth0](tutorial-gsh-api-auth0) [pt-br](tutorial-gsh-api-auth0.pt.md)
+* [Tutorial: Configure GSH API with Keycloak](tutorial-gsh-api-keycloak) [pt-br](tutorial-gsh-api-keycloak.pt.md)
+
 ## UI
 
 * [Environment variables](ui-env-vars)
