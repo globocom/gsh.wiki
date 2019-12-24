@@ -11,8 +11,9 @@
 * [API Routes](api-routes)
 * [Using curl and OpenSSH client to connect](api-manual-openssh-client)
 * [Permissions](api-permissions)
-* [Tutorial: Configure GSH API with Auth0](tutorial-gsh-api-auth0) [pt-br](tutorial-gsh-api-auth0-pt)
-* [Tutorial: Configure GSH API with Keycloak](tutorial-gsh-api-keycloak) [pt-br](tutorial-gsh-api-keycloak-pt)
+* [Tutorial: Configure GSH API with Auth0](tutorial-gsh-api-auth0) ([pt-br](tutorial-gsh-api-auth0-pt))
+* [Tutorial: Configure GSH API with Keycloak](tutorial-gsh-api-keycloak) ([pt-br](tutorial-gsh-api-keycloak-pt))
+* [Tutorial: Configure GSH API with G-Suite](tutorial-gsh-api-gsuite) ([pt-br](tutorial-gsh-api-gsuite-pt))
 
 ## UI
 
